@@ -9,7 +9,7 @@ FROM registry.access.redhat.com/ubi9/python-312:latest
 ARG APP_VERSION=1.0
 LABEL name="notes-app" \
       version="${APP_VERSION}" \
-      summary="Workshop reference application" \
+      summary="Workshop reference application, built by Pipelines as Code" \
       io.openshift.expose-services="8080:http"
 
 # The UBI Python image already uses /opt/app-root/src and user 1001.
