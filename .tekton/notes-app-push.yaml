@@ -17,7 +17,14 @@ metadata:
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:
-    name: notes-app-build
+    resolver: cluster
+    params:
+      - name: kind
+        value: pipeline
+      - name: name
+        value: notes-app-build
+      - name: namespace
+        value: "{{ target_namespace }}"
   params:
     - name: git-url
       value: "{{ repo_url }}"
